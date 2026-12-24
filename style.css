@@ -20,9 +20,12 @@ a{color:inherit}
 .logo{font:800 1.3rem var(--head);text-decoration:none}
 .logo span{color:var(--amber)}
 nav{display:flex;gap:.3rem}
-nav a{text-decoration:none;padding:.4rem .85rem;border-radius:6px;font-weight:500;color:var(--muted);transition:color .2s,background .2s}
+nav a{text-decoration:none;padding:.4rem .7rem;border-radius:6px;font-weight:500;color:var(--muted);transition:color .2s,background .2s}
 nav a:hover{color:var(--ink)}
 nav a.active{color:var(--ink);background:var(--card);box-shadow:inset 0 -3px 0 var(--teal)}
+.ctrl{display:flex;align-items:center;gap:.4rem}
+.langbtn{font:700 .85rem var(--body);padding:.4rem .75rem;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.langbtn:hover{background:var(--ink);color:var(--paper)}
 .burger{display:none;background:none;border:0;padding:.5rem;cursor:pointer}
 .burger i{display:block;width:24px;height:2px;background:var(--ink);margin:6px 0}
 
@@ -53,7 +56,7 @@ h1{font:800 clamp(3.5rem,13vw,9rem)/.9 var(--head);letter-spacing:-.04em}
   display:grid;place-items:center;font:800 2.4rem var(--head);overflow:hidden;margin-bottom:1.5rem}
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .facts{list-style:none;padding:0}
-.facts li{padding:.6rem 0;border-top:1px solid var(--line)}
+.facts li{padding:.9rem 0;border-top:1px solid var(--line);line-height:1.9}
 .facts b{display:block;font-size:.85rem;color:var(--teal)}
 .timeline{list-style:none;padding:0 0 0 1.6rem;border-left:3px solid var(--line);position:relative}
 .timeline li{position:relative;padding-bottom:1.8rem}
@@ -108,3 +111,39 @@ footer{text-align:center;padding:3rem 1rem;color:var(--muted);font-size:.9rem}
   nav.open{display:flex}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* QR */
+.qr{position:absolute;right:clamp(1rem,5vw,3rem);bottom:2rem;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  text-decoration:none;max-width:160px;text-align:center;font-size:.82rem;color:var(--muted)}
+#qrbox{background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line);line-height:0}
+#qrbox img,#qrbox canvas{width:120px!important;height:120px!important}
+.qr:hover{color:var(--teal)}
+.btn.cv{border-color:var(--teal);color:var(--teal)}
+.btn.cv:hover{background:var(--teal);color:#fff}
+
+/* EXPERIENCE */
+.badge{display:inline-block;font-size:.75rem;font-weight:500;padding:.1rem .6rem;border-radius:999px;background:var(--teal);color:#fff;margin-right:.5rem;vertical-align:middle}
+.badge.cert{background:var(--amber);color:#13233A}
+.badge.edu{background:var(--ink);color:var(--paper)}
+.timeline li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.3rem;margin-bottom:1.1rem}
+.timeline li::before{top:1.35rem}
+.more{margin:.6rem 0 .2rem;color:var(--muted);font-size:.98rem}
+.more[hidden]{display:none}
+.toggle{font:500 .95rem var(--body);background:none;border:0;color:var(--teal);cursor:pointer;padding:.3rem 0;margin-right:1rem}
+.toggle:hover{text-decoration:underline}
+
+/* SKILL TOOLTIP + DIALOG */
+.chip{cursor:pointer;font:500 1rem var(--body);color:var(--ink);text-align:left}
+.chip:hover{border-color:var(--teal);transform:translateY(-2px)}
+.tip{position:fixed;z-index:30;max-width:300px;padding:.7rem .9rem;background:var(--ink);color:var(--paper);border-radius:10px;
+  font-size:.9rem;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none}
+.tip[hidden]{display:none}
+dialog{border:0;border-radius:16px;padding:1.6rem;max-width:min(560px,92vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,20,35,.55)}
+dialog h3{font:800 1.5rem var(--head);margin-bottom:.6rem}
+dialog p{margin-bottom:1rem}
+dialog small{color:var(--teal);font-weight:500}
+dialog pre{margin:.4rem 0 1.3rem;padding:.9rem 1rem;background:#13233A;color:#9FE3D6;border-radius:8px;overflow-x:auto;
+  font:.88rem/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+
+@media(max-width:1000px){.qr{position:static;margin:0 auto 2rem;flex-direction:row;max-width:none;text-align:left}.hero{flex-direction:column;justify-content:center}}
